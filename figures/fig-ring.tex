@@ -1,0 +1,32 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \origin/\flag in {0/0,4.12/1}{
+\begin{scope}[shift={(\origin,0)}]
+\foreach \i/\x/\y in {0/-1/1,1/1/1,2/1/-1,3/-1/-1}{
+ \coordinate (O\i) at ({1.8+1.12*\x},{1.29+1.08*\y});
+ \coordinate (I\i) at ({1.8+.58*\x},{1.29+.53*\y});
+ \draw[black!45,densely dotted,line width=.7pt] (O\i)--(I\i);
+}
+\draw[deep,line width=1pt] (O0)--(O3)--(O2)--(O1);
+\draw[deep,line width=1pt] (I0)--(I3)--(I2)--(I1);
+\ifnum\flag=0
+  \draw[deep,line width=1pt] (O0)--(O1) (I0)--(I1);
+  \node at (1.8,-.12) {$A$\quad two 4-cycles};
+\else
+  \draw[warn,line width=1pt] (O0)--(I1);
+  \draw[white,line width=3pt] (I0)--(O1);
+  \draw[warn,line width=1pt] (I0)--(O1);
+  \node at (1.8,-.12) {$A'$\quad one 8-cycle};
+\fi
+\foreach \i/\anchor in {0/east,1/west,2/west,3/east}{
+ \node[anchor=\anchor,slate,inner sep=2.3pt] at (O\i) {$P_{\i}$};
+ \fill[deep] (O\i) circle (1.65pt);
+ \fill[white] (I\i) circle (1.6pt);
+ \draw[deep,line width=.85pt] (I\i) circle (1.6pt);
+}
+\end{scope}}
+\end{tikzpicture}
+\caption{Triples through one hub when $k=4$. Each solid edge becomes a triple by adding that hub. Dotted links identify the pairs of positions. Switching the top matching joins the two cycles. A second hub uses the unused matching at each interface, preserving pair counts.}
+\label{fig:ring}
+\end{figure}

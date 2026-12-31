@@ -1,0 +1,34 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.99cm,y=1cm,font=\footnotesize]
+\def\Xzero{2.56}
+\def\Scale{1.125}
+\fill[fill=shade] (1.99,.52) rectangle (2.56,4.13);
+\foreach \i in {1,...,4}
+  \draw[black!12,line width=.32pt] ({\Xzero+\Scale*\i},.52)--({\Xzero+\Scale*\i},4.13);
+\foreach \y in {.52,2.38}
+  \draw[black!55,line width=.35pt] (1.99,\y)--(7.87,\y);
+\draw[slate,line width=.65pt] (2.56,.52)--(2.56,4.13);
+\draw[slate,line width=.5pt,densely dashed] (5.462,.52)--(5.462,4.13);
+\node[warn,anchor=east,inner sep=1pt] at (2.57,4.31){Reversal};
+\node[deep,anchor=west,inner sep=1pt] at (2.70,4.31){Win};
+\node[slate] at (5.462,4.31){Mean $+2.579$};
+\foreach \i in {0,...,4}
+  \node[below,inner sep=2pt] at ({\Xzero+\Scale*\i},.52){$\i$};
+\node[anchor=west,inner sep=0pt] at (0,3.62){\textbf{Balanced}};
+\node[anchor=west,inner sep=0pt] at (0,3.22){Var.\ $1.361$};
+\node[anchor=west,inner sep=0pt,warn] at (0,2.81){$12/84$ lost};
+\node[anchor=west,inner sep=0pt] at (0,1.76){\textbf{Alternative}};
+\node[anchor=west,inner sep=0pt] at (0,1.36){Var.\ $1.480$};
+\node[anchor=west,inner sep=0pt,deep] at (0,.95){$0/84$ lost};
+\foreach \a/\b/\baseY/\clr in {-1/12/2.38/warn,11/72/2.38/deep,1/6/.52/deep,4/4/.52/deep,6/27/.52/deep,9/2/.52/deep,11/26/.52/deep,14/6/.52/deep,16/13/.52/deep}{
+  \pgfmathsetmacro{\xx}{\Xzero+\Scale*\a*5/18}
+  \pgfmathsetmacro{\yy}{\baseY+.0188*\b}
+  \fill[\clr] ({\xx-.074},\baseY) rectangle ({\xx+.074},\yy);
+  \node[above,inner sep=.9pt,\clr,fill=white] at (\xx,\yy){\b};
+}
+\node at (4.90,-.09){Score difference (percentage points)};
+\end{tikzpicture}
+\caption{Exact distributions for the constructed nine-person task. Each bar counts equally likely placements of three distinguished people. The scales are shared. Both schedules cost 12 fits per learner. The only negative outcome is a loss of $5/18$ percentage points.}
+\label{fig:gap}
+\end{figure}

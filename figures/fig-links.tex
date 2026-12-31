@@ -1,0 +1,32 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+  \tikzset{dot/.style={circle,inner sep=0pt,minimum size=4.2pt,fill=deep},
+           edgepair/.style={line width=1.15pt,deep,line cap=round}}
+  \foreach \xx/\name/\val in {0/Distinct partners/0,2.85/Center $p$/3,5.70/Partner $a$/1}{
+    \node[anchor=center,inner sep=1pt] at (\xx,1.72) {\textbf{\name}};
+    \node[slate,anchor=center,inner sep=1pt] at (\xx,-.32) {\val\ intersecting pair\ifnum\val=1\else s\fi};
+  }
+  \foreach \yy in {.14,.68,1.22}{
+    \draw[edgepair] (-.72,\yy)--(.72,\yy);
+    \node[dot] at (-.72,\yy) {};
+    \node[dot] at (.72,\yy) {};
+  }
+  \begin{scope}[shift={(2.85,0)}]
+    \draw[edgepair,warn] (0,1.25)--(-.72,.14)--(.72,.14)--cycle;
+    \foreach \x/\y/\v/\side in {0/1.25/a/right,-.72/.14/b/left,.72/.14/c/right}{
+      \node[dot,fill=warn] at (\x,\y) {};
+      \node[\side=4pt,inner sep=1pt] at (\x,\y) {$\v$};
+    }
+  \end{scope}
+  \begin{scope}[shift={(5.70,0)}]
+    \draw[edgepair] (-.72,.67)--(0,1.25)--(.72,.67) (-.72,.14)--(.72,.14);
+    \foreach \x/\y/\v/\side in {0/1.25/p/right,-.72/.67/b/left,.72/.67/c/right,-.72/.14/u/left,.72/.14/v/right}{
+      \node[dot] at (\x,\y) {};
+      \node[\side=4pt,inner sep=1pt] at (\x,\y) {$\v$};
+    }
+  \end{scope}
+\end{tikzpicture}
+\caption{One edge joins the two partners in one round. If $p$ sees a triangle, each of $a,b,c$ meets $p$ twice. In the round testing $p,b,c$ together, $a$ must meet two outsiders $u,v$.}
+\label{fig:links}
+\end{figure}

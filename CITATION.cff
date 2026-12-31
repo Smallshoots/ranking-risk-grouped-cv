@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using these verification materials."
+type: software
+title: "Verification materials for When Does Lower Variance Mean Fewer Ranking Reversals in Grouped Cross-Validation?"
+authors:
+  - family-names: Wu
+    given-names: Di
+repository-code: "https://github.com/Smallshoots/ranking-risk-grouped-cv"
+license: MIT
+abstract: >-
+  Code, aggregate scores and figures for checking how test schedules
+  affect classifier rankings in grouped cross-validation.
+keywords:
+  - grouped cross-validation
+  - model comparison
+  - experimental design
+  - ranking reversals
+preferred-citation:
+  type: article
+  journal: arXiv
+  status: preprint
+  title: "When Does Lower Variance Mean Fewer Ranking Reversals in Grouped Cross-Validation?"
+  authors:
+    - family-names: Wu
+      given-names: Di
+  year: 2026
+  doi: "10.48550/arXiv.2612.47677"
+  url: "https://arxiv.org/abs/2612.47677"

@@ -1,0 +1,40 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\definecolor{chartgrid}{HTML}{CED8D9}
+\node[anchor=west,inner sep=0pt] at (0,3.65){\textbf{(a) Variance reduction from $V$ to $U$}};
+\foreach \t/\lab in {0/0,1.40/0.02,2.8/0.04,4.2/0.06}{
+  \draw[chartgrid,line width=.38pt] (2.52+\t,.43)--(2.52+\t,3.32);
+  \node[anchor=north,inner sep=1.8pt,font=\footnotesize] at (2.52+\t,.43) {\lab};
+}
+\foreach \nm/\y/\val/\show in {SVM vs.\ LR/3.06/.0680507/.0681,SVM vs.\ 5-NN/2.59/.0456715/.0457,SVM vs.\ 1-NN/2.12/.0530499/.0530,LR vs.\ 5-NN/1.65/.0502452/.0502,LR vs.\ 1-NN/1.18/.0660641/.0661,5-NN vs.\ 1-NN/.71/.0084046/.0084}{
+  \node[anchor=east,inner sep=1pt,font=\footnotesize] at (2.37,\y) {\nm};
+  \fill[deep] (2.52,\y-.081) rectangle ({2.52+70*\val},\y+.081);
+  \node[anchor=west,inner sep=2.5pt,font=\footnotesize] at ({2.52+70*\val},\y) {$0\show$};
+}
+\draw[slate] (2.52,.43)--(2.52,3.32);
+\node[font=\footnotesize] at (4.99,-.22) {Variance difference (squared percentage points)};
+\draw[chartgrid] (8.38,-.32)--(8.38,3.8);
+\begin{scope}[shift={(8.73,0)}]
+\node[anchor=west,inner sep=0pt] at (0,3.65){\textbf{(b) Probability of missing the winner}};
+\foreach \t in {0,...,5}{
+  \draw[chartgrid,line width=.38pt] ({1.78+1.16*\t},.43)--({1.78+1.16*\t},3.32);
+  \node[anchor=north,inner sep=1.8pt,font=\footnotesize] at ({1.78+1.16*\t},.43) {$\t$};
+}
+\foreach \nm/\y/\leftend/\rightend/\lo/\hi/\col in {U/2.9/4.14021/4.24603/4.14/4.25/warn,V/1.94/3.04123/3.16358/3.04/3.17/deep}{
+  \node[anchor=east] at (1.62,\y) {Schedule $\nm$};
+  \draw[draw=\col,line width=1pt] (1.78,\y)--({1.78+1.16*\leftend},\y);
+  \draw[draw=\col,line width=1.25pt] ({1.78+1.16*\leftend},\y-.117) -- ({1.78+1.16*\leftend},\y+.117)
+      ({1.78+1.16*\rightend},\y-.117) -- ({1.78+1.16*\rightend},\y+.117);
+  \draw[draw=\col,line width=2.5pt] ({1.78+1.16*\leftend},\y)--({1.78+1.16*\rightend},\y);
+  \node[above=3pt,font=\footnotesize,text=\col,fill=white,inner sep=1pt] at ({1.78+.58*(\leftend+\rightend)},\y){$[\lo,\,\hi]$};
+}
+\node[anchor=east] at (1.62,.98) {Balanced};
+\fill[slate] (1.78,.98) circle (2.15pt);
+\node[anchor=west,font=\footnotesize] at (1.88,.98){$0$};
+\node[font=\footnotesize] at (4.56,-.22) {Winner error (\%)};
+\end{scope}
+\end{tikzpicture}
+\caption{Four classifiers on the nine-person development table. Switching from $V$ to $U$ reduces all six variances, yet the exhaustive winner (SVM) loses more often. Brackets are deterministic bounds from pairwise wins and ties, rounded outward, valid for any way of breaking ties for first place. Pair balance attains zero winner error. We selected $U,V$ after inspecting all six comparisons.}
+\label{fig:choice}
+\end{figure*}
