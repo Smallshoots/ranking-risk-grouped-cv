@@ -1,28 +1,27 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying paper when using these verification materials."
+message: "Cite the edition you used. CITATION.bib includes both the revised manuscript and the original preprint."
 type: software
-title: "Verification materials for When Does Lower Variance Mean Fewer Ranking Reversals in Grouped Cross-Validation?"
+title: "Verification materials for The Cost of Variance Minimization in Repeated K-Fold Cross-Validation"
 authors:
   - family-names: Wu
     given-names: Di
 repository-code: "https://github.com/Smallshoots/ranking-risk-grouped-cv"
 license: MIT
 abstract: >-
-  Code, aggregate scores and figures for checking how test schedules
-  affect classifier rankings in grouped cross-validation.
+  Python checks, aggregate scores and figure sources for comparing
+  score variance and ranking reversal probabilities in repeated
+  K-fold cross-validation on fixed data.
 keywords:
-  - grouped cross-validation
-  - model comparison
+  - cross-validation
+  - model selection
   - experimental design
   - ranking reversals
 preferred-citation:
-  type: article
-  journal: arXiv
-  status: preprint
-  title: "When Does Lower Variance Mean Fewer Ranking Reversals in Grouped Cross-Validation?"
+  type: unpublished
+  title: "The Cost of Variance Minimization in Repeated K-Fold Cross-Validation"
   authors:
     - family-names: Wu
       given-names: Di
-  year: 2026
-  doi: "10.48550/arXiv.2612.47677"
-  url: "https://arxiv.org/abs/2612.47677"
+  year: 2027
+  notes: "Revised manuscript, January 2027. The original preprint is arXiv:2612.47677v1."
+  url: "https://github.com/Smallshoots/ranking-risk-grouped-cv"

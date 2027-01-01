@@ -1,0 +1,22 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \yb/\dist/\lab/\fr in {2.04/2.06/Events spread out/More reversals,.25/.47/Events coincide/Fewer reversals}{
+\begin{scope}[shift={(0,\yb)}]
+\node[anchor=west,inner sep=0pt,slate] at (0,1.17){\textbf{\lab}};
+\node[anchor=east,inner sep=0pt,warn] at (8.03,1.17){\fr};
+\foreach \yc/\start/\lbl in {.72/2.02/First round,.31/{2.02+\dist}/Second round}{
+  \node[anchor=east,inner sep=1pt] at (1.87,\yc){\lbl};
+  \fill[black!6] (2.02,\yc-.13) rectangle (8.02,\yc+.13);
+  \fill[deep] (\start,\yc-.13) rectangle ({\start+2.55},\yc+.13);
+}
+\fill[warn!21] (2.02,-.05) rectangle ({4.57+\dist},.055);
+\fill[warn] ({2.02+\dist},-.05) rectangle (4.57,.055);
+\end{scope}}
+\node[anchor=west,inner sep=0pt,deep] at (0,-.25){\rule{.27cm}{.21cm}~~Trigger};
+\node[anchor=west,inner sep=0pt] at (2.04,-.25){\textcolor{warn!35}{\rule{.27cm}{.21cm}}~~One trigger};
+\node[anchor=west,inner sep=0pt] at (4.6,-.25){\textcolor{warn}{\rule{.27cm}{.21cm}}~~Two triggers};
+\end{tikzpicture}
+\caption{Each strip has the same probability of a trigger. Aligning them increases the chance of two triggers and shortens their union. In~\eqref{eq:switch} the union is the error event. Horizontal length represents probability, schematically.}
+\label{fig:events}
+\end{figure}

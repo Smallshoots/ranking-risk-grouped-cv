@@ -27,3 +27,6 @@ Thumbs.db
 .vscode/
 .env
 .env.*
+
+/repeated-k-fold/figures/plots.*
+!/repeated-k-fold/figures/plots.tex

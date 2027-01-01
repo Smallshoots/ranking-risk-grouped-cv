@@ -1,0 +1,40 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\node[anchor=west,inner sep=0pt] at (0,4.27){\textbf{Five folds, two rounds}};
+\node[anchor=east,inner sep=0pt,slate] at (8.06,4.27){10 fits per classifier};
+\fill[fill=shade] (2.28,.62) rectangle (6.25,3.75);
+\fill[mist] (6.25,.62) rectangle (8.06,3.75);
+\draw[slate,line width=.5pt] (6.25,.62)--(6.25,3.75);
+\node[warn] at (4.26,3.93){Reversal};
+\node[deep] at (7.13,3.93){Win};
+\foreach \idx/\base/\a/\b/\c/\loss/\desc in {
+0/2.24/2.66/28.44/68.90/31.10/Min.\ variance,
+1/.62/15.29/3.19/81.52/18.48/Min.\ risk}{
+\draw[black!42,line width=.35pt] (2.28,\base)--(8.06,\base);
+\begin{scope}[shift={(0,\base)}]
+\node[anchor=west,inner sep=0pt] at (0,1.20){\textbf{\desc}};
+\node[anchor=west,inner sep=0pt,warn] at (0,.83){$\loss\%$ risk};
+\foreach \x/\val/\tone in {2.73/\a/warn,5.13/\b/warn,7.53/\c/deep}{
+ \fill[\tone] (\x-.265,0) rectangle (\x+.265,{\val*.0139});
+ \node[text=\tone,above,inner sep=1.6pt,font=\footnotesize] at (\x,{\val*.0139}){\val\%};
+}
+\foreach \i in {0,1,2,3,4}{
+ \foreach \j in {0,1,2,3,4}{
+  \ifnum\idx=0
+    \fill[slate!54] ({1.23+.119*\j},{.042+.119*(4-\i)}) rectangle ++(.106,.106);
+  \else
+    \pgfmathtruncatemacro{\dist}{mod(5+\j-\i,5)}
+    \ifnum\dist=0 \def\cc{slate}\else \ifnum\dist=1 \def\cc{slate!35}\else \def\cc{black!6}\fi\fi
+    \fill[\cc] ({1.23+.119*\j},{.042+.119*(4-\i)}) rectangle ++(.106,.106);
+  \fi
+ }}
+\node[anchor=west,inner sep=0pt,slate,font=\scriptsize] at (0,.32){Overlap};
+\end{scope}}
+\foreach \x/\lab in {2.73/-14.67,5.13/-4.67,6.25/0,7.53/+5.33}
+ \node[below,inner sep=1.7pt] at (\x,.62){$\lab$};
+\node at (5.11,.02){Accuracy difference (percentage points)};
+\end{tikzpicture}
+\caption{Exact probabilities on a constructed task with 150 participants. The grids show the overlap of first- and second-round folds. Each row splits 30 people as $(6,6,6,6,6)$ or as a shift of $(29,1,0,0,0)$. A bar's height gives the probability of that outcome. Both schedules estimate the same $1.96$-point lead.}
+\label{fig:opening}
+\end{figure}

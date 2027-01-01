@@ -1,65 +1,54 @@
-# When Does Lower Variance Mean Fewer Ranking Reversals in Grouped Cross-Validation?
+# The Cost of Variance Minimization in Repeated K-Fold Cross-Validation
 
-**Di Wu** · [arXiv:2612.47677](https://arxiv.org/abs/2612.47677) · [Paper (PDF)](https://arxiv.org/pdf/2612.47677) · [Source archive](https://arxiv.org/src/2612.47677v1)
+**Di Wu** · [arXiv record](https://arxiv.org/abs/2612.47677) · [Verification guide](repeated-k-fold/verification/README.md) · [Figures](repeated-k-fold/figures/README.md) · [Data and credits](DATA.md) · [Citations](CITATION.bib)
 
-[Verification guide](verification/README.md) · [Figures and source](figures/README.md) · [Data and credits](DATA.md) · [BibTeX](CITATION.bib)
+With ten fits per classifier, a lab can run two rounds of five-fold cross-validation. Should it spread each first-round fold evenly across the second round? In the constructed example below, this gives the most precise estimate of the accuracy difference and the **highest chance of choosing the wrong classifier**.
 
-Suppose you can afford 12 fits per classifier. With nine participants, testing every possible group of three would take 84 fits. How should you spend those 12 fits if you want to pick the same winner as the exhaustive comparison?
+![Two five-fold schedules estimate the same lead. The minimum-variance schedule reverses the ranking in 31.10% of assignments and the minimum-risk schedule in 18.48%.](repeated-k-fold/figures/figure-1.png)
 
-**In a constructed example, every four-round schedule that minimizes the variance of the score difference reverses the ranking one time in seven. Another schedule at the same cost always agrees with the exhaustive winner.**
+We fix the data, training size and budget. The reference winner is the classifier with the higher mean score over all possible test folds of that size. A single random assignment of participants to a schedule determines the outcome. A reversal is a strict loss for the reference winner. Ties are counted separately.
 
-<img src="figures/figure-1.png" width="505" alt="Score differences for two schedules with the same mean. The variance minimizer has 12 negative outcomes in 84 placements. The alternative has none.">
+## Reproduce the comparisons
 
-*Figure 1. Each bar counts placements of three distinguished participants. The only negative score difference is −5/18 of a percentage point.*
-
-## Reproduce the example
-
-From the repository root, run the following commands with Python 3.10 or newer. Both use only the standard library. They work offline, with no model training or data downloads.
+Use Python 3.10 or later from the repository root, with assertions enabled. These commands use only the standard library. No data download, network access or model fitting is needed.
 
 ~~~sh
-python -I -B verification/verify.py
-python -I -B verification/verify_theory.py
+cd repeated-k-fold/verification
+python -I -B verify_folds.py
+python -I -B frontier.py
+python -I -B verify.py
+python -I -B theory/projection.py
+python -I -B theory/range.py
+python -I -B theory/budget.py
 ~~~
 
-The first command opens with the exact comparison. Variances are in squared percentage points.
+The [guide](repeated-k-fold/verification/README.md) maps each command to the paper. The optional extended check uses NumPy to replay all 474 classes of nine-person schedules across six classifier pairs and every assignment of participants. It also verifies the multiplicities. The mathematical proofs establish the general guarantees and asymptotic rates.
 
-~~~text
-Constructed 9 balanced mean 325/126 variance 200/147 risk 1/7
-Constructed 9 alternative mean 325/126 variance 140975/95256 risk 0
-~~~
+## Which baseline matters?
 
-A successful run of the first program ends with `All requested fixed-table checks passed.` The second program returns JSON with a top-level `"ok": true`. Keep Python assertions enabled.
+The two synthetic ridge examples in Table 1 compare schedules of the same cost within each row. Probabilities are percentages. The independent baseline draws two rounds without rejecting repeated folds.
 
-## What changes across schedules?
+| Folds | Participants | Fits per classifier | Minimum variance | Independent rounds | Minimum risk among distinct folds |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 150 | 10 | 31.103 | 30.916 | 18.477 |
+| 10 | 600 | 20 | 27.880 | 27.805 | 15.746 |
 
-Each round tests everyone once, in groups of three. For each test triple, both classifiers train on the remaining participants. A single uniform random assignment of people to positions applies across all rounds. A **strict reversal** occurs when the classifier that wins on average over all possible test triples scores lower under the schedule. Ties count separately.
+The excess over the safest schedule exceeds 12 percentage points. The difference from independent rounds is below 0.2 points. Allowing each fixed schedule up to 5% more variance than the minimum still leaves at least 11.93 and 11.49 points of excess risk, respectively, among schedules with distinct test folds.
 
-The data and training rules stay fixed. The probability measures sensitivity to grouping. It does not measure uncertainty about new participants.
+Table 2 holds the budget at 12 fits per classifier, with four rounds of three folds for nine participants. In this comparison the random baseline rejects the entire schedule if a triple recurs. Pair balance tests every pair together exactly once.
 
-| Question | Result | Where to look |
-|---|---|---|
-| How costly can variance minimization be? | The paper bounds the excess reversal probability over the best schedule. Three rounds without repeated triples can attain the order of the bound. | Theorem 4 and [Figure 2](figures/README.md#figure-2) |
-| Would more moments settle the ranking risk? | For any fixed number of moments, two schedules can agree on them for every score table and still have different reversal probabilities on a classification task. | Theorems 6–7 and [Figure 3](figures/README.md#figure-3) |
-| Does pair balance also fail on the nine-person activity data? | No. Testing every pair together once minimized both variance and strict reversal risk for all six classifier pairs, allowing ties for the minima. | [Development comparisons](DATA.md) and [Figure 4](figures/README.md#figure-4) |
-| Can a small budget guarantee a winner? | With 21 participants and complete rounds of distinct triples, 21 fits per classifier rule out a loss and 28 guarantee a strict win for logistic regression over 5-nearest neighbors. Certifying these minima required all 1,330 splits. | [Conditions and budgets](DATA.md#twenty-one-participants) · Appendix G.6 |
+| Task | Random, distinct triples | Pair balance |
+|---|---:|---:|
+| Constructed nearest-neighbor comparison | 1.0934% | 14.2857% |
+| Phone activity data, logistic regression vs. five-nearest neighbors | 7.8358% | 0.9524% |
 
-## Recount all 474 nine-person schedule classes
+The phone comparison was chosen after inspecting the results. The examples illustrate different effects of the same design constraint. They do not estimate how often either effect occurs on new tasks.
 
-For the full recount, start in a fresh Python 3.12 environment.
+## Versions and reuse
 
-~~~sh
-python -m pip install numpy==2.5.5
-python -I -B verification/verify.py --full
-~~~
+- **Revised manuscript, January 2027** — [repeated-k-fold](repeated-k-fold/) contains the checks, aggregate score tables and three figures for the title above. Use this directory when reading the revised manuscript, even if the arXiv record still shows the earlier title.
+- **Original preprint** — [arXiv:2612.47677v1](https://arxiv.org/abs/2612.47677v1), *When Does Lower Variance Mean Fewer Ranking Reversals in Grouped Cross-Validation?* The original [verification files](verification/README.md) and [four figures](figures/README.md) remain at their original paths. The [first repository snapshot](https://github.com/Smallshoots/ranking-risk-grouped-cv/tree/4e8dfd830837e870886229556b37a3e7ae3cd3c1) retains the original guide.
 
-This checks all 474 four-round schedule classes with distinct triples, all six classifier pairs and all 362,880 participant assignments per class. The [verification guide](verification/README.md) maps each check to the paper and describes optional refitting from the original signals. The programs check finite calculations. The general proofs are in the paper.
+The two editions share the same aggregate activity scores. Run `sha256sum -c SHA256SUMS` from the repository root with GNU Coreutils to check the listed files.
 
-The verification files match the ancillary files for [arXiv v1](https://arxiv.org/abs/2612.47677v1) byte for byte. From the repository root, `sha256sum -c SHA256SUMS` checks the archived files and the figure assets on systems with GNU Coreutils.
-
-## Citation
-
-Use the [paper citation](CITATION.bib) or [citation metadata](CITATION.cff). If you use the activity data, please also credit the [original datasets](DATA.md).
-
-## License
-
-The original Python code is available under the [MIT License](LICENSE). The two UCI datasets retain their separate [CC BY 4.0 attribution requirements](DATA.md#reconstruction-and-reuse). The code license does not cover the paper or its figures.
+Original Python code is available under the [MIT License](LICENSE). The UCI source datasets have separate [CC BY 4.0 attribution requirements](DATA.md#reconstruction-and-reuse). The code license does not cover the manuscript or the figures. No raw signals, names or record-level predictions are included.

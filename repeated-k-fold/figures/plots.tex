@@ -1,0 +1,32 @@
+% Build with pdfLaTeX from the figures directory.
+% Each input is an unchanged figure from the manuscript. Only the plot
+% (without the article caption or page furniture) is rendered here.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb,tikz}
+\definecolor{deep}{HTML}{005E64}
+\definecolor{warn}{HTML}{A13621}
+\definecolor{slate}{HTML}{344951}
+\definecolor{shade}{HTML}{FAEDE6}
+\definecolor{mist}{HTML}{E4F2F1}
+\pagestyle{empty}
+\newsavebox{\plotbox}
+\newcommand{\startplot}{%
+  \let\centering\relax
+  \renewcommand{\caption}[1]{}%
+  \renewcommand{\label}[1]{}%
+  \begin{lrbox}{\plotbox}\ignorespaces}
+\newcommand{\finishplot}{%
+  \unskip\end{lrbox}%
+  \pdfhorigin=0pt \pdfvorigin=0pt
+  \pdfpagewidth=\dimexpr\wd\plotbox+24pt\relax
+  \pdfpageheight=\dimexpr\ht\plotbox+\dp\plotbox+20pt\relax
+  \shipout\vbox{\offinterlineskip\kern10pt\hbox{\kern12pt\usebox{\plotbox}\kern12pt}\kern10pt}}
+\renewenvironment{figure}[1][]{\startplot}{\finishplot}
+\renewenvironment{figure*}[1][]{\startplot}{\finishplot}
+\begin{document}
+\input{fig-opening}
+\input{fig-events}
+\input{fig-scale}
+\end{document}

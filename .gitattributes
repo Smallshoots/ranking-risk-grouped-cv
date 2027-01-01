@@ -5,3 +5,6 @@
 *.csv text eol=lf
 *.tex text eol=lf
 *.png binary
+
+# The published checks and input hashes refer to the literal archive bytes.
+repeated-k-fold/verification/** -text
